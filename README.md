@@ -21,7 +21,7 @@ Wenn du mehrere Kalender verwendest (Arbeitgeber, Kunden, privat), möchtest du 
 
 ## Systemanforderungen
 
-- macOS 15.0 (Tahoe) oder neuer
+- macOS 27.0 oder neuer
 - Apple Silicon (arm64)
 
 ## Installation

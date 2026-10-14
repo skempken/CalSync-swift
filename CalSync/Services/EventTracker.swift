@@ -6,9 +6,8 @@ struct EventTracker {
 
     /// Compute a hash based on sync-relevant attributes.
     /// Used to detect changes in source events.
-    /// Must match Python implementation exactly for compatibility!
+    /// Must stay stable, otherwise all existing placeholders are updated once.
     func computeEventHash(_ event: CalendarEvent) -> String {
-        // Create data structure matching Python implementation
         let data: [String: Any] = [
             "start": ISO8601DateFormatter().string(from: event.startDate),
             "end": ISO8601DateFormatter().string(from: event.endDate),
@@ -17,7 +16,7 @@ struct EventTracker {
             "availability": event.availability as Any
         ]
 
-        // Sort keys and create JSON string (matching Python's sort_keys=True)
+        // Sort keys and create JSON string
         let sortedKeys = ["all_day", "availability", "end", "participant_status", "start"]
         var jsonParts: [String] = []
 

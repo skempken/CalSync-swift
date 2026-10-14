@@ -2,14 +2,14 @@ name: CalSync
 options:
   bundleIdPrefix: com.appschmiede
   deploymentTarget:
-    macOS: "15.0"
+    macOS: "27.0"
   xcodeVersion: "16.0"
   generateEmptyDirectories: true
 
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    MACOSX_DEPLOYMENT_TARGET: "27.0"
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGN_STYLE: Manual

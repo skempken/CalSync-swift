@@ -159,6 +159,7 @@ final class EventKitService: ObservableObject {
         title: String? = nil,
         startDate: Date? = nil,
         endDate: Date? = nil,
+        isAllDay: Bool? = nil,
         notes: String? = nil,
         availability: Int? = nil
     ) throws -> CalendarEvent {
@@ -168,6 +169,9 @@ final class EventKitService: ObservableObject {
 
         if let title = title {
             event.title = title
+        }
+        if let isAllDay = isAllDay {
+            event.isAllDay = isAllDay
         }
         if let startDate = startDate {
             event.startDate = startDate

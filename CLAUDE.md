@@ -1,8 +1,8 @@
 # CalSync
 
-Native macOS-Menubar-App (SwiftUI, MVVM mit Services), die Platzhalter-Termine zwischen mehreren Apple-Kalendern synchronisiert. Portiert von einer Python-CLI unter `~/Projects/Personal/Python/CalSync/`. Beide Implementierungen können auf denselben Kalendern arbeiten, daher müssen gespeicherte Formate kompatibel bleiben.
+Native macOS-Menubar-App (SwiftUI, MVVM mit Services), die Platzhalter-Termine zwischen mehreren Apple-Kalendern synchronisiert.
 
-Swift 6.0, macOS 15.0+, nur arm64, ohne Sandbox und ohne App-Store-Signing (lokale Nutzung).
+Swift 6.0, macOS 27.0+, nur arm64, ohne Sandbox und ohne App-Store-Signing (lokale Nutzung). Ältere macOS-Versionen müssen nicht unterstützt werden; `#available`-Weichen für frühere Versionen sind unnötig.
 
 ## Build und Verifikation
 
@@ -15,17 +15,17 @@ xcodebuild -project CalSync.xcodeproj -scheme CalSync -configuration Debug build
 
 Es gibt keine Tests. Ein erfolgreicher Debug-Build ist die einzige automatische Prüfung; Verhalten gegenüber echten Kalendern lässt sich nur manuell in der laufenden App prüfen.
 
-## Kompatibilität mit der Python-Version
+## Stabile Formate in den Kalendern
 
-Placeholder tragen im Notizen-Feld einen Tracking-Marker (`CalSync/Models/PlaceholderInfo.swift`):
+Platzhalter tragen im Notizen-Feld einen Tracking-Marker (`CalSync/Models/PlaceholderInfo.swift`):
 
 ```
 [CALSYNC:{"tid":"...","src":"...","scal":"...","hash":"...","sstart":"..."}]
 ```
 
-Format und Schlüsselnamen nicht ändern. Sonst erkennt die jeweils andere Implementierung bestehende Platzhalter nicht mehr und legt Duplikate an.
+Marker, Schlüsselnamen und das Datumsformat von `sstart` (ISO 8601, UTC) nicht ändern. Sonst erkennt die App bestehende Platzhalter in den Kalendern nicht mehr und legt Duplikate an.
 
-Der Event-Hash (`CalSync/Services/EventTracker.swift`) muss bytegleich zu `src/calsync/sync/tracker.py` sein: `json.dumps(data, sort_keys=True)` über `all_day`, `availability`, `end`, `participant_status`, `start`, davon SHA256, erste 16 Hex-Zeichen. Pythons Standard-Separatoren (`", "` und `": "`) gehören dazu. Bei Änderungen am Hash immer gegen das Python-Original abgleichen.
+Auch der Event-Hash (`CalSync/Services/EventTracker.swift`) sollte stabil bleiben. Eine Änderung erzeugt keine Duplikate, führt aber beim nächsten Sync zu einem Update aller Platzhalter.
 
 ## Orientierung
 

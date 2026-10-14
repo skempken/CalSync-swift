@@ -22,9 +22,4 @@ struct CalSyncApp: App {
                 .environmentObject(appState.settingsStore)
         }
     }
-
-    init() {
-        // Note: Auto-sync will be started after calendar access is granted
-        // This happens in the CalendarsSettingsView when access is first requested
-    }
 }

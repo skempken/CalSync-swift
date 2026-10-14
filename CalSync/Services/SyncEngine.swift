@@ -262,14 +262,13 @@ final class SyncEngine: ObservableObject {
     ) throws {
         let trackingID = PlaceholderInfo.generateTrackingID()
         let sourceHash = tracker.computeEventHash(sourceEvent)
-        let isoFormatter = ISO8601DateFormatter()
 
         let notes = tracker.createPlaceholderNotes(
             trackingID: trackingID,
             sourceEventID: sourceEvent.id,
             sourceCalendarID: sourceCalendarID,
             sourceHash: sourceHash,
-            sourceStart: isoFormatter.string(from: sourceEvent.startDate)
+            sourceStart: ISO8601DateFormatter().string(from: sourceEvent.startDate)
         )
 
         let availability = getPlaceholderAvailability(sourceEvent)
@@ -296,14 +295,13 @@ final class SyncEngine: ObservableObject {
         }
 
         let sourceHash = tracker.computeEventHash(sourceEvent)
-        let isoFormatter = ISO8601DateFormatter()
 
         let notes = tracker.createPlaceholderNotes(
             trackingID: info.trackingID,
             sourceEventID: sourceEvent.id,
             sourceCalendarID: sourceCalendarID,
             sourceHash: sourceHash,
-            sourceStart: isoFormatter.string(from: sourceEvent.startDate)
+            sourceStart: ISO8601DateFormatter().string(from: sourceEvent.startDate)
         )
 
         let availability = getPlaceholderAvailability(sourceEvent)
@@ -312,6 +310,7 @@ final class SyncEngine: ObservableObject {
             eventID: placeholderEvent.id,
             startDate: sourceEvent.startDate,
             endDate: sourceEvent.endDate,
+            isAllDay: sourceEvent.isAllDay,
             notes: notes,
             availability: availability
         )

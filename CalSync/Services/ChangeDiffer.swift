@@ -80,7 +80,18 @@ final class ChangeDiffer {
             if tracker.isPlaceholder(event) {
                 if let info = tracker.extractTrackingInfo(event),
                    info.sourceCalendarID == sourceCalendarID {
-                    placeholders[info.getOccurrenceKey()] = event
+                    let key = info.getOccurrenceKey()
+                    if placeholders[key] == nil {
+                        placeholders[key] = event
+                    } else {
+                        // Duplicate placeholder for the same occurrence, keep only one
+                        actions.append(SyncAction(
+                            actionType: .delete,
+                            sourceEvent: nil,
+                            targetEvent: event,
+                            reason: "Duplicate placeholder, removing"
+                        ))
+                    }
                 }
             }
         }

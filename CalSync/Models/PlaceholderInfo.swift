@@ -1,6 +1,6 @@
 import Foundation
 
-/// Tracking marker constants - must match Python implementation exactly!
+/// Tracking marker constants - must stay stable to recognize existing placeholders!
 private let trackingPrefix = "[CALSYNC:"
 private let trackingSuffix = "]"
 

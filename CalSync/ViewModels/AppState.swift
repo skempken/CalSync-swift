@@ -58,6 +58,11 @@ final class AppState: ObservableObject {
                 self?.handleSyncComplete(result)
             }
         }
+
+        // Resume auto-sync on launch if access was granted earlier
+        if eventKitService.isAuthorized {
+            startAutoSync()
+        }
     }
 
     /// Request calendar access.
