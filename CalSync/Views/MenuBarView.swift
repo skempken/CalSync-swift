@@ -4,6 +4,7 @@ import SwiftUI
 struct MenuBarView: View {
     @EnvironmentObject var appState: AppState
     @EnvironmentObject var settingsStore: SettingsStore
+    @Environment(\.openSettings) private var openSettings
 
     private var lastSyncText: String {
         if let lastSync = appState.backgroundSyncService.lastSyncTime {
@@ -96,7 +97,11 @@ struct MenuBarView: View {
             Divider()
 
             // Settings
-            SettingsLink {
+            Button {
+                openSettings()
+                // Menu bar apps are not active by default, bring the window to front
+                NSApp.activate()
+            } label: {
                 Label("Einstellungen...", systemImage: "gear")
             }
             .keyboardShortcut(",", modifiers: .command)

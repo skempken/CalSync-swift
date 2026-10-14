@@ -22,7 +22,7 @@ struct SettingsWindow: View {
                 }
         }
         .environmentObject(appState.settingsStore)
-        .frame(width: 480, height: 320)
+        .frame(width: 480, height: 440)
     }
 }
 

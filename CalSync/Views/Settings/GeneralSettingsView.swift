@@ -9,14 +9,13 @@ struct GeneralSettingsView: View {
     var body: some View {
         Form {
             Section {
-                TextField("Platzhalter-Titel:", text: $settingsStore.placeholderTitle)
-                    .textFieldStyle(.roundedBorder)
+                TextField("Titel", text: $settingsStore.placeholderTitle)
             } header: {
                 Text("Platzhalter")
             }
 
             Section {
-                Picker("Intervall:", selection: $settingsStore.syncIntervalMinutes) {
+                Picker("Intervall", selection: $settingsStore.syncIntervalMinutes) {
                     ForEach(SyncInterval.allCases) { interval in
                         Text(interval.displayName).tag(interval.rawValue)
                     }
@@ -25,9 +24,9 @@ struct GeneralSettingsView: View {
                     appState.backgroundSyncService.reschedule()
                 }
 
-                Stepper("Tage voraus: \(settingsStore.syncDaysAhead)",
-                        value: $settingsStore.syncDaysAhead,
-                        in: 7...90)
+                Stepper(value: $settingsStore.syncDaysAhead, in: 7...90) {
+                    LabeledContent("Tage voraus", value: "\(settingsStore.syncDaysAhead)")
+                }
             } header: {
                 Text("Synchronisierung")
             }
@@ -42,7 +41,6 @@ struct GeneralSettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .padding()
     }
 
     /// Set launch at login using ServiceManagement.
