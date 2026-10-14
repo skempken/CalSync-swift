@@ -1,119 +1,35 @@
-# CLAUDE.md
+# CalSync
 
-Dieses Dokument enthält Kontext und Richtlinien für Claude Code (AI-Assistent) bei der Arbeit an diesem Projekt.
+Native macOS-Menubar-App (SwiftUI, MVVM mit Services), die Platzhalter-Termine zwischen mehreren Apple-Kalendern synchronisiert. Portiert von einer Python-CLI unter `~/Projects/Personal/Python/CalSync/`. Beide Implementierungen können auf denselben Kalendern arbeiten, daher müssen gespeicherte Formate kompatibel bleiben.
 
-## Projektübersicht
+Swift 6.0, macOS 15.0+, nur arm64, ohne Sandbox und ohne App-Store-Signing (lokale Nutzung).
 
-CalSync ist eine native macOS Menubar-App zur Synchronisation von Platzhalter-Terminen zwischen mehreren Apple-Kalendern. Die App wurde von einer Python CLI-Implementierung portiert.
+## Build und Verifikation
 
-## Technologie-Stack
+Das Xcode-Projekt wird aus `project.yml` generiert. Nach dem Anlegen, Verschieben oder Löschen von Dateien `xcodegen generate` ausführen; `CalSync.xcodeproj` nicht von Hand bearbeiten.
 
-- **Sprache:** Swift 6.0
-- **UI Framework:** SwiftUI
-- **Target:** macOS 15.0+ (Tahoe)
-- **Architektur:** MVVM mit Services
-- **Build-System:** Xcode + xcodegen
+```bash
+xcodegen generate
+xcodebuild -project CalSync.xcodeproj -scheme CalSync -configuration Debug build
+```
 
-## Wichtige Architektur-Entscheidungen
+Es gibt keine Tests. Ein erfolgreicher Debug-Build ist die einzige automatische Prüfung; Verhalten gegenüber echten Kalendern lässt sich nur manuell in der laufenden App prüfen.
 
-### Tracking-Marker-Format (KRITISCH)
-Das Tracking-Marker-Format im Notizen-Feld **muss exakt** beibehalten werden für Kompatibilität mit der Python-Version:
+## Kompatibilität mit der Python-Version
+
+Placeholder tragen im Notizen-Feld einen Tracking-Marker (`CalSync/Models/PlaceholderInfo.swift`):
+
 ```
 [CALSYNC:{"tid":"...","src":"...","scal":"...","hash":"...","sstart":"..."}]
 ```
 
-### Hash-Berechnung
-Der Event-Hash wird aus folgenden Attributen berechnet (Reihenfolge wichtig!):
-- `all_day`, `availability`, `end`, `participant_status`, `start`
-- JSON mit `sort_keys=True`, dann SHA256, erste 16 Zeichen
+Format und Schlüsselnamen nicht ändern. Sonst erkennt die jeweils andere Implementierung bestehende Platzhalter nicht mehr und legt Duplikate an.
 
-### EventKit-Konstanten
-```swift
-// Availability
-0 = Busy, 1 = Free, 2 = Tentative, 3 = Unavailable (OOO)
+Der Event-Hash (`CalSync/Services/EventTracker.swift`) muss bytegleich zu `src/calsync/sync/tracker.py` sein: `json.dumps(data, sort_keys=True)` über `all_day`, `availability`, `end`, `participant_status`, `start`, davon SHA256, erste 16 Hex-Zeichen. Pythons Standard-Separatoren (`", "` und `": "`) gehören dazu. Bei Änderungen am Hash immer gegen das Python-Original abgleichen.
 
-// Participant Status
-1 = Pending, 2 = Accepted, 3 = Declined, 4 = Tentative
-```
+## Orientierung
 
-## Projektstruktur
-
-```
-CalSync/
-├── CalSyncApp.swift              # @main Entry Point
-├── Info.plist                    # LSUIElement=true (kein Dock-Icon)
-├── CalSync.entitlements          # Kalender-Berechtigung
-├── Models/
-│   ├── CalendarEvent.swift       # Event-Datenmodell
-│   ├── CalendarInfo.swift        # Kalender-Metadaten
-│   ├── PlaceholderInfo.swift     # Tracking-Marker-Logik
-│   └── SyncAction.swift          # Sync-Aktionen & Ergebnisse
-├── Services/
-│   ├── EventKitService.swift     # EventKit-Adapter
-│   ├── SyncEngine.swift          # Sync-Orchestrierung
-│   ├── ChangeDiffer.swift        # Änderungserkennung
-│   ├── EventTracker.swift        # Hash-Berechnung
-│   └── BackgroundSyncService.swift
-├── ViewModels/
-│   ├── AppState.swift            # Globaler App-Zustand
-│   └── SettingsStore.swift       # UserDefaults-Wrapper
-├── Views/
-│   ├── MenuBarView.swift         # Menubar-Menü
-│   └── Settings/
-│       ├── SettingsWindow.swift
-│       ├── GeneralSettingsView.swift
-│       ├── CalendarsSettingsView.swift
-│       └── AboutView.swift
-└── Utilities/
-    └── Constants.swift
-```
-
-## Build-Befehle
-
-```bash
-# Projekt generieren (nach Dateistruktur-Änderungen)
-xcodegen generate
-
-# Debug Build
-xcodebuild -project CalSync.xcodeproj -scheme CalSync -configuration Debug build
-
-# Release Build
-xcodebuild -project CalSync.xcodeproj -scheme CalSync -configuration Release build
-
-# App öffnen
-open ~/Library/Developer/Xcode/DerivedData/CalSync-*/Build/Products/Release/CalSync.app
-```
-
-## Häufige Aufgaben
-
-### Neuen Service hinzufügen
-1. Swift-Datei in `CalSync/Services/` erstellen
-2. `xcodegen generate` ausführen
-3. In `AppState.swift` instanziieren falls global benötigt
-
-### Settings erweitern
-1. Property in `SettingsStore.swift` hinzufügen (mit UserDefaults-Key)
-2. UI in `GeneralSettingsView.swift` oder neuen Tab erstellen
-
-### Sync-Logik ändern
-- `ChangeDiffer.swift` – Filterregeln, was synchronisiert wird
-- `SyncEngine.swift` – Wie Platzhalter erstellt/aktualisiert werden
-- `EventTracker.swift` – Hash-Berechnung (Vorsicht: Kompatibilität!)
-
-## Bekannte Einschränkungen
-
-- Kein App Store Signing (nur lokale Nutzung)
-- Keine Sandbox (für EventKit-Zugriff ohne Einschränkungen)
-- Nur arm64 (Apple Silicon)
-
-## Referenz: Python-Original
-
-Das ursprüngliche Python-Projekt liegt unter:
-```
-~/Projects/Personal/Python/CalSync/
-```
-
-Wichtige Dateien für Referenz:
-- `src/calsync/sync/engine.py` – Original Sync-Logik
-- `src/calsync/models/placeholder.py` – Tracking-Marker-Format
-- `src/calsync/sync/tracker.py` – Hash-Berechnung
+- `ChangeDiffer.swift`: Filterregeln, welche Events synchronisiert werden
+- `SyncEngine.swift`: Erstellen, Aktualisieren und Löschen von Platzhaltern
+- `SettingsStore.swift`: Einstellungen als UserDefaults-Wrapper
+- EventKit-Rohwerte: Availability 0=Busy, 1=Free, 2=Tentative, 3=Unavailable; Participant Status 1=Pending, 2=Accepted, 3=Declined, 4=Tentative
