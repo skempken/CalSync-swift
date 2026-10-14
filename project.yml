@@ -1,6 +1,7 @@
 name: CalSync
 options:
   bundleIdPrefix: com.appschmiede
+  developmentLanguage: en
   deploymentTarget:
     macOS: "27.0"
   xcodeVersion: "16.0"
@@ -13,6 +14,8 @@ settings:
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGN_STYLE: Manual
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 
 targets:
   CalSync:
@@ -33,3 +36,5 @@ targets:
         COMBINE_HIDPI_IMAGES: true
     entitlements:
       path: CalSync/CalSync.entitlements
+      properties:
+        com.apple.security.personal-information.calendars: true

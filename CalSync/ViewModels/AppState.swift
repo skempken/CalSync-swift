@@ -19,10 +19,10 @@ enum SyncState {
 
     var statusText: String {
         switch self {
-        case .idle: return "Bereit"
-        case .synced: return "Synchronisiert"
-        case .syncing: return "Synchronisiere..."
-        case .error: return "Fehler"
+        case .idle: return String(localized: "Ready")
+        case .synced: return String(localized: "Synced")
+        case .syncing: return String(localized: "Syncing…")
+        case .error: return String(localized: "Error")
         }
     }
 }
@@ -89,7 +89,7 @@ final class AppState: ObservableObject {
     /// Trigger a manual sync.
     func syncNow() async {
         guard settingsStore.isConfigured else {
-            lastError = "Mindestens 2 Kalender müssen konfiguriert sein."
+            lastError = String(localized: "At least 2 calendars must be configured.")
             syncState = .error
             return
         }

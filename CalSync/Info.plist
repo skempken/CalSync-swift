@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>de</string>
+	<string>en</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -23,8 +23,8 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSCalendarsUsageDescription</key>
-	<string>CalSync benötigt Zugriff auf deine Kalender, um Platzhalter-Termine zwischen ihnen zu synchronisieren.</string>
+	<string>CalSync needs access to your calendars to sync placeholder events between them.</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2025 Appschmiede</string>
+	<string>© 2025–2026 Sebastian Kempken</string>
 </dict>
 </plist>

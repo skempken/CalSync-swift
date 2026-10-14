@@ -11,7 +11,7 @@ final class SyncEngine: ObservableObject {
     private let differ: ChangeDiffer
 
     /// Configurable placeholder title
-    var placeholderTitle: String = "Nicht verfügbar"
+    var placeholderTitle: String = Constants.defaultPlaceholderTitle
 
     init(eventKitService: EventKitService) {
         self.eventKitService = eventKitService
@@ -77,7 +77,7 @@ final class SyncEngine: ObservableObject {
                 logger.error("Failed to load events from \(calID): \(error.localizedDescription)")
                 var result = SyncResult()
                 result.sourceID = calID
-                result.errors.append("Failed to load events: \(error.localizedDescription)")
+                result.errors.append(String(localized: "Failed to load events: \(error.localizedDescription)"))
                 summary.results.append(result)
             }
         }
@@ -211,7 +211,7 @@ final class SyncEngine: ObservableObject {
                     break
                 }
             } catch {
-                let errorMsg = "Error in \(action.actionType.rawValue): \(error.localizedDescription)"
+                let errorMsg = String(localized: "Error in \(action.actionType.rawValue): \(error.localizedDescription)")
                 logger.error("\(errorMsg)")
                 result.errors.append(errorMsg)
             }
@@ -244,7 +244,7 @@ final class SyncEngine: ObservableObject {
                     do {
                         _ = try eventKitService.deleteEvent(eventID: event.id)
                     } catch {
-                        result.errors.append("Failed to delete orphaned placeholder: \(error.localizedDescription)")
+                        result.errors.append(String(localized: "Failed to delete orphaned placeholder: \(error.localizedDescription)"))
                     }
                 }
                 result.deleted += 1

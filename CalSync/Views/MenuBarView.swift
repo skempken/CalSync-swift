@@ -8,9 +8,9 @@ struct MenuBarView: View {
 
     private var lastSyncText: String {
         if let lastSync = appState.backgroundSyncService.lastSyncTime {
-            return "Letzte Sync: \(lastSync.formatted(date: .omitted, time: .shortened))"
+            return String(localized: "Last sync: \(lastSync.formatted(date: .omitted, time: .shortened))")
         }
-        return "Noch nicht synchronisiert"
+        return String(localized: "Not synced yet")
     }
 
     private var nextSyncText: String? {
@@ -18,7 +18,7 @@ struct MenuBarView: View {
               let nextSync = appState.backgroundSyncService.nextSyncTime else {
             return nil
         }
-        return "Nächste Sync: \(nextSync.formatted(date: .omitted, time: .shortened))"
+        return String(localized: "Next sync: \(nextSync.formatted(date: .omitted, time: .shortened))")
     }
 
     var body: some View {
@@ -29,7 +29,7 @@ struct MenuBarView: View {
                     await appState.syncNow()
                 }
             } label: {
-                Label("Jetzt synchronisieren", systemImage: "arrow.triangle.2.circlepath")
+                Label("Sync Now", systemImage: "arrow.triangle.2.circlepath")
             }
             .keyboardShortcut("s", modifiers: .command)
             .disabled(appState.syncState == .syncing || !settingsStore.isConfigured)
@@ -48,7 +48,7 @@ struct MenuBarView: View {
             // Last Sync Result
             if let result = appState.lastSyncResult {
                 if result.totalActions > 0 {
-                    Text("\(result.totalCreated) erstellt, \(result.totalUpdated) aktualisiert, \(result.totalDeleted) gelöscht")
+                    Text("\(result.totalCreated) created, \(result.totalUpdated) updated, \(result.totalDeleted) deleted")
                         .foregroundStyle(.secondary)
                         .font(.caption)
                 }
@@ -87,10 +87,10 @@ struct MenuBarView: View {
 
             // Calendar Info
             if settingsStore.isConfigured {
-                Text("\(settingsStore.selectedCalendarIDs.count) Kalender konfiguriert")
+                Text("\(settingsStore.selectedCalendarIDs.count) calendars configured")
                     .foregroundStyle(.secondary)
             } else {
-                Text("Keine Kalender konfiguriert")
+                Text("No calendars configured")
                     .foregroundStyle(.orange)
             }
 
@@ -102,14 +102,14 @@ struct MenuBarView: View {
                 // Menu bar apps are not active by default, bring the window to front
                 NSApp.activate()
             } label: {
-                Label("Einstellungen...", systemImage: "gear")
+                Label("Settings…", systemImage: "gear")
             }
             .keyboardShortcut(",", modifiers: .command)
 
             Divider()
 
             // Quit
-            Button("Beenden") {
+            Button("Quit") {
                 NSApplication.shared.terminate(nil)
             }
             .keyboardShortcut("q", modifiers: .command)

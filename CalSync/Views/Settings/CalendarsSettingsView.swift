@@ -8,7 +8,7 @@ struct CalendarsSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Wähle die zu synchronisierenden Kalender:")
+            Text("Select the calendars to sync:")
                 .font(.headline)
 
             if !appState.isAuthorized {
@@ -18,14 +18,14 @@ struct CalendarsSettingsView: View {
                         .font(.largeTitle)
                         .foregroundStyle(.orange)
 
-                    Text("Kalenderzugriff erforderlich")
+                    Text("Calendar access required")
                         .font(.headline)
 
-                    Text("CalSync benötigt Zugriff auf deine Kalender, um Platzhalter-Termine zu synchronisieren.")
+                    Text("CalSync needs access to your calendars to sync placeholder events.")
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
 
-                    Button("Zugriff erlauben") {
+                    Button("Allow Access") {
                         isRequestingAccess = true
                         Task {
                             _ = await appState.requestCalendarAccess()
@@ -35,11 +35,11 @@ struct CalendarsSettingsView: View {
                     .disabled(isRequestingAccess)
 
                     if appState.eventKitService.permissionState == .denied {
-                        Text("Bitte aktiviere den Zugriff in Systemeinstellungen > Datenschutz & Sicherheit > Kalender")
+                        Text("Please enable access in System Settings > Privacy & Security > Calendars.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
 
-                        Button("Systemeinstellungen öffnen") {
+                        Button("Open System Settings") {
                             if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars") {
                                 NSWorkspace.shared.open(url)
                             }
@@ -53,7 +53,7 @@ struct CalendarsSettingsView: View {
                 let calendars = appState.writableCalendars
 
                 if calendars.isEmpty {
-                    Text("Keine beschreibbaren Kalender gefunden.")
+                    Text("No writable calendars found.")
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
@@ -71,11 +71,11 @@ struct CalendarsSettingsView: View {
 
                     // Validation message
                     if settingsStore.selectedCalendarIDs.count < 2 {
-                        Label("Mindestens 2 Kalender auswählen", systemImage: "exclamationmark.triangle")
+                        Label("Select at least 2 calendars", systemImage: "exclamationmark.triangle")
                             .foregroundStyle(.orange)
                             .font(.caption)
                     } else {
-                        Label("\(settingsStore.selectedCalendarIDs.count) Kalender ausgewählt", systemImage: "checkmark.circle")
+                        Label("\(settingsStore.selectedCalendarIDs.count) calendars selected", systemImage: "checkmark.circle")
                             .foregroundStyle(.green)
                             .font(.caption)
                     }

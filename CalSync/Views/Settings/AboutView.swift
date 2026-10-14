@@ -20,7 +20,7 @@ struct AboutView: View {
             }
 
             // Description
-            Text("Synchronisiert Platzhalter-Termine zwischen mehreren Kalendern.")
+            Text("Syncs placeholder events between multiple calendars.")
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal)
@@ -28,7 +28,7 @@ struct AboutView: View {
             Spacer()
 
             // Copyright
-            Text("© 2025 Appschmiede")
+            Text(verbatim: Constants.copyright)
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

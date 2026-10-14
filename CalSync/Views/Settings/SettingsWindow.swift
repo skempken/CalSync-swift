@@ -8,17 +8,17 @@ struct SettingsWindow: View {
         TabView {
             GeneralSettingsView()
                 .tabItem {
-                    Label("Allgemein", systemImage: "gear")
+                    Label("General", systemImage: "gear")
                 }
 
             CalendarsSettingsView()
                 .tabItem {
-                    Label("Kalender", systemImage: "calendar")
+                    Label("Calendars", systemImage: "calendar")
                 }
 
             AboutView()
                 .tabItem {
-                    Label("Info", systemImage: "info.circle")
+                    Label("About", systemImage: "info.circle")
                 }
         }
         .environmentObject(appState.settingsStore)

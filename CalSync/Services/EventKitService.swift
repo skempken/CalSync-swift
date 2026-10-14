@@ -14,19 +14,19 @@ enum EventKitError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .accessDenied:
-            return "Kalenderzugriff verweigert. Bitte in Systemeinstellungen aktivieren."
+            return String(localized: "Calendar access denied. Please enable it in System Settings.")
         case .accessRestricted:
-            return "Kalenderzugriff eingeschränkt."
+            return String(localized: "Calendar access restricted.")
         case .calendarNotFound(let id):
-            return "Kalender nicht gefunden: \(id)"
+            return String(localized: "Calendar not found: \(id)")
         case .calendarReadOnly(let name):
-            return "Kalender ist schreibgeschützt: \(name)"
+            return String(localized: "Calendar is read-only: \(name)")
         case .eventNotFound(let id):
-            return "Termin nicht gefunden: \(id)"
+            return String(localized: "Event not found: \(id)")
         case .saveFailed(let error):
-            return "Speichern fehlgeschlagen: \(error?.localizedDescription ?? "Unbekannter Fehler")"
+            return String(localized: "Save failed: \(error?.localizedDescription ?? String(localized: "Unknown error"))")
         case .deleteFailed(let error):
-            return "Löschen fehlgeschlagen: \(error?.localizedDescription ?? "Unbekannter Fehler")"
+            return String(localized: "Delete failed: \(error?.localizedDescription ?? String(localized: "Unknown error"))")
         }
     }
 }

@@ -55,7 +55,7 @@ final class SettingsStore: ObservableObject {
 
     init() {
         self.selectedCalendarIDs = defaults.stringArray(forKey: Keys.selectedCalendarIDs) ?? []
-        self.placeholderTitle = defaults.string(forKey: Keys.placeholderTitle) ?? "Nicht verfügbar"
+        self.placeholderTitle = defaults.string(forKey: Keys.placeholderTitle) ?? Constants.defaultPlaceholderTitle
         self.syncIntervalMinutes = defaults.object(forKey: Keys.syncIntervalMinutes) as? Int ?? 15
         self.syncDaysAhead = defaults.object(forKey: Keys.syncDaysAhead) as? Int ?? 30
         self.launchAtLogin = defaults.bool(forKey: Keys.launchAtLogin)
@@ -97,12 +97,12 @@ enum SyncInterval: Int, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .minutes5: return "Alle 5 Minuten"
-        case .minutes15: return "Alle 15 Minuten"
-        case .minutes30: return "Alle 30 Minuten"
-        case .hour1: return "Jede Stunde"
-        case .hours2: return "Alle 2 Stunden"
-        case .manual: return "Nur manuell"
+        case .minutes5: return String(localized: "Every 5 minutes")
+        case .minutes15: return String(localized: "Every 15 minutes")
+        case .minutes30: return String(localized: "Every 30 minutes")
+        case .hour1: return String(localized: "Every hour")
+        case .hours2: return String(localized: "Every 2 hours")
+        case .manual: return String(localized: "Manual only")
         }
     }
 }

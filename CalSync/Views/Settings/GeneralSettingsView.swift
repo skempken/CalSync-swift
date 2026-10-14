@@ -9,13 +9,13 @@ struct GeneralSettingsView: View {
     var body: some View {
         Form {
             Section {
-                TextField("Titel", text: $settingsStore.placeholderTitle)
+                TextField("Title", text: $settingsStore.placeholderTitle)
             } header: {
-                Text("Platzhalter")
+                Text("Placeholder")
             }
 
             Section {
-                Picker("Intervall", selection: $settingsStore.syncIntervalMinutes) {
+                Picker("Interval", selection: $settingsStore.syncIntervalMinutes) {
                     ForEach(SyncInterval.allCases) { interval in
                         Text(interval.displayName).tag(interval.rawValue)
                     }
@@ -25,19 +25,19 @@ struct GeneralSettingsView: View {
                 }
 
                 Stepper(value: $settingsStore.syncDaysAhead, in: 7...90) {
-                    LabeledContent("Tage voraus", value: "\(settingsStore.syncDaysAhead)")
+                    LabeledContent("Days ahead", value: "\(settingsStore.syncDaysAhead)")
                 }
             } header: {
-                Text("Synchronisierung")
+                Text("Sync")
             }
 
             Section {
-                Toggle("Bei Anmeldung starten", isOn: $settingsStore.launchAtLogin)
+                Toggle("Launch at login", isOn: $settingsStore.launchAtLogin)
                     .onChange(of: settingsStore.launchAtLogin) { _, newValue in
                         setLaunchAtLogin(enabled: newValue)
                     }
             } header: {
-                Text("Autostart")
+                Text("Startup")
             }
         }
         .formStyle(.grouped)

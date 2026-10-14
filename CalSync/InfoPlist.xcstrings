@@ -1,0 +1,26 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "NSCalendarsUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CalSync benötigt Zugriff auf deine Kalender, um Platzhalter-Termine zwischen ihnen zu synchronisieren."
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2025–2026 Sebastian Kempken"
+          }
+        }
+      }
+    }
+  }
+}

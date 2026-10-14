@@ -1,27 +1,28 @@
 # CalSync
 
-Eine native macOS Menubar-App zur automatischen Synchronisation von Platzhalter-Terminen zwischen mehreren Apple-Kalendern.
+A native macOS menu bar app that automatically syncs placeholder events between multiple Apple calendars.
 
-## Funktionsweise
+## How It Works
 
-Wenn du mehrere Kalender verwendest (Arbeitgeber, Kunden, privat), möchtest du oft, dass externe Parteien deine Verfügbarkeit sehen können, ohne die Details deiner Termine preiszugeben. CalSync erstellt automatisch "Nicht verfügbar"-Platzhalter in allen anderen konfigurierten Kalendern, sobald du einen Termin in einem Kalender erstellst.
+If you use several calendars (employer, clients, personal), you often want others to see your availability without revealing the details of your events. As soon as you create an event in one calendar, CalSync automatically creates "Unavailable" placeholders in all other configured calendars.
 
-**Beispiel:** Bei 3 konfigurierten Kalendern erzeugt jeder Termin 2 Platzhalter (einen in jedem der anderen Kalender).
+**Example:** With 3 configured calendars, each event creates 2 placeholders (one in each of the other calendars).
 
 ## Features
 
-- **Menubar-App** – Läuft diskret in der Menubar, kein Dock-Icon
-- **Automatische Synchronisation** – Konfigurierbare Intervalle (5/15/30 Min, 1/2 Std)
-- **Manuelle Synchronisation** – Jederzeit per Klick oder ⌘S
-- **Konfigurierbarer Platzhalter-Titel** – Standard: "Nicht verfügbar"
-- **Intelligente Filterung** – Ignoriert abgelehnte, ausstehende und "Frei"-Termine
-- **Verfügbarkeits-Mapping** – Übernimmt Abwesend/Tentativ-Status korrekt
-- **Autostart** – Optional bei Systemanmeldung starten
-- **Native Performance** – Komplett in Swift, nur 608 KB
+- **Menu bar app** – Runs unobtrusively in the menu bar, no Dock icon
+- **Automatic sync** – Configurable intervals (5/15/30 min, 1/2 h)
+- **Manual sync** – Anytime with a click or ⌘S
+- **Configurable placeholder title** – Default: "Unavailable"
+- **Smart filtering** – Ignores declined, pending, and "Free" events
+- **Availability mapping** – Carries over out-of-office and tentative status
+- **Launch at login** – Optional
+- **Localized** – English and German
+- **Native performance** – Written entirely in Swift, about 640 KB
 
-## Systemanforderungen
+## Requirements
 
-- macOS 27.0 oder neuer
+- macOS 27.0 or later
 - Apple Silicon (arm64)
 
 ## Installation
@@ -33,74 +34,76 @@ xcodegen generate
 xcodebuild -project CalSync.xcodeproj -scheme CalSync -configuration Release build
 ```
 
-Die fertige App liegt dann unter:
+The finished app is located at:
 ```
 ~/Library/Developer/Xcode/DerivedData/CalSync-*/Build/Products/Release/CalSync.app
 ```
 
-## Verwendung
+## Usage
 
-### Ersteinrichtung
-1. App starten
-2. Kalenderzugriff erlauben (Systemaufforderung)
-3. Einstellungen öffnen (⌘,)
-4. Mindestens 2 Kalender auswählen
-5. Optional: Sync-Intervall und Platzhalter-Titel anpassen
+### Initial Setup
+1. Launch the app
+2. Allow calendar access (system prompt)
+3. Open Settings (⌘,)
+4. Select at least 2 calendars
+5. Optional: adjust the sync interval and placeholder title
 
-### Menubar-Menü
-- **Jetzt synchronisieren** (⌘S) – Manuelle Sync auslösen
-- **Auto-Sync** – Automatische Synchronisation ein/ausschalten
-- **Einstellungen...** (⌘,) – Konfiguration öffnen
-- **Beenden** (⌘Q) – App beenden
+### Menu Bar Menu
+- **Sync Now** (⌘S) – Trigger a manual sync
+- **Auto-Sync** – Turn automatic sync on or off
+- **Settings…** (⌘,) – Open the configuration
+- **Quit** (⌘Q) – Quit the app
 
-### Einstellungen
+### Settings
 
-| Tab | Optionen |
-|-----|----------|
-| Allgemein | Platzhalter-Titel, Sync-Intervall, Tage voraus, Autostart |
-| Kalender | Auswahl der zu synchronisierenden Kalender |
-| Info | Version und Copyright |
+| Tab | Options |
+|-----|---------|
+| General | Placeholder title, sync interval, days ahead, launch at login |
+| Calendars | Selection of calendars to sync |
+| About | Version and copyright |
 
-## Technische Details
+## Technical Details
 
-### Sync-Logik
-- Bidirektionale Synchronisation zwischen allen Kalender-Paaren
-- Erkennung von Änderungen über SHA256-Hash der Termin-Attribute
-- Tracking-Marker im Notizen-Feld der Platzhalter:
+### Sync Logic
+- Bidirectional sync between all calendar pairs
+- Change detection via a SHA256 hash of the event attributes
+- Tracking marker in the placeholder's notes field:
   ```
   [CALSYNC:{"tid":"abc12345","src":"event-id","scal":"cal-id","hash":"...","sstart":"..."}]
   ```
 
-### Filterregeln
-Folgende Termine werden **nicht** synchronisiert:
-- Eigene Platzhalter (bereits synchronisiert)
-- Als "Frei" markierte Termine
-- Ausstehende Einladungen (noch nicht beantwortet)
-- Abgelehnte Termine
+### Filter Rules
+The following events are **not** synced:
+- CalSync's own placeholders (already synced)
+- Events marked as "Free"
+- Pending invitations (not yet answered)
+- Declined events
 
-### Verfügbarkeits-Mapping
-| Quell-Termin | Platzhalter |
+### Availability Mapping
+| Source event | Placeholder |
 |--------------|-------------|
-| Abwesend/OOO | Abwesend |
-| Tentativ | Tentativ |
-| Sonstige | Gebucht |
+| Out of office | Out of office |
+| Tentative | Tentative |
+| Other | Busy |
 
-## Projektstruktur
+## Project Structure
 
 ```
 CalSync/
-├── CalSyncApp.swift           # App Entry Point
-├── Models/                    # Datenmodelle
-├── Services/                  # Sync-Engine, EventKit, Background-Sync
-├── ViewModels/                # App-State, Settings-Store
-├── Views/                     # SwiftUI Views
-└── Utilities/                 # Konstanten
+├── CalSyncApp.swift           # App entry point
+├── Localizable.xcstrings      # UI strings (English source, German translation)
+├── InfoPlist.xcstrings        # Localized Info.plist strings
+├── Models/                    # Data models
+├── Services/                  # Sync engine, EventKit, background sync
+├── ViewModels/                # App state, settings store
+├── Views/                     # SwiftUI views
+└── Utilities/                 # Constants
 ```
 
-## Entwicklung
+## Development
 
-### Voraussetzungen
-- Xcode 16+
+### Prerequisites
+- Xcode 27+
 - xcodegen (`brew install xcodegen`)
 
 ### Build
@@ -109,16 +112,19 @@ xcodegen generate
 open CalSync.xcodeproj
 ```
 
-### Projektdatei regenerieren
-Nach Änderungen an der Dateistruktur:
+### Regenerating the Project File
+After changes to the file structure:
 ```bash
 xcodegen generate
 ```
 
-## Lizenz
+### Localization
+English is the source language. UI texts are written in English in the code; German translations live in `CalSync/Localizable.xcstrings`. New strings are extracted automatically when building in Xcode and need a German translation in the catalog.
 
-GPL-3.0 License – siehe [LICENSE](LICENSE)
+## License
 
-## Autor
+MIT License – see [LICENSE](LICENSE)
 
-© 2025 Sebastian Kempken
+## Author
+
+© 2025–2026 Sebastian Kempken
