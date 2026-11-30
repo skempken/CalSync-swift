@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		03A6EB0373682EC9AA2733E9 /* BackgroundSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB62A1DD4B0844DFF400330F /* BackgroundSyncService.swift */; };
 		1327AC9C670396D494BA6DA1 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50948949CB85EE9A5221BF0A /* AppState.swift */; };
+		3EB26135F3C4C2EE8ED25445 /* RulesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4749E7D02723707B708F2818 /* RulesSettingsView.swift */; };
 		4B2EFCC0C5D07FFE5BE6B2A8 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 681D28C289751BE484CD1FD4 /* Localizable.xcstrings */; };
 		553AF0D0562D00F5DA578805 /* EventKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99762BC1CD8B906E1C7766F2 /* EventKitService.swift */; };
 		611244118784F194B0A469ED /* ChangeDiffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70F7291F391C7484CC92658 /* ChangeDiffer.swift */; };
@@ -19,6 +20,7 @@
 		8468111E5A61D271995F5BA1 /* CalendarInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4F55B6EB792E9E483D131A3 /* CalendarInfo.swift */; };
 		865DC03DD4AB2DBADA867547 /* SettingsWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 140ED48CD82EF192829AD882 /* SettingsWindow.swift */; };
 		93204E8901CC9B6BD872DC3E /* EventTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5A25C369019AF9241C594A9 /* EventTracker.swift */; };
+		954A8D48C65B33334554B4C7 /* ExclusionRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCDCB2A3DD0F6DAA7C653434 /* ExclusionRule.swift */; };
 		B5ED0A0FD755C8651CA21961 /* CalendarEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE6B7B90CF604D4CF921029E /* CalendarEvent.swift */; };
 		B5EE40F3D928E13BD2B3D948 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAD315395A35EF3BAB4B7F4A /* MenuBarView.swift */; };
 		BA1B4F9DDA30BE50386DC8C6 /* CalendarsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D045CCD51114477FFDB4E67 /* CalendarsSettingsView.swift */; };
@@ -33,6 +35,7 @@
 		030CEB782B941CA8E3E88AFF /* SyncAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncAction.swift; sourceTree = "<group>"; };
 		136210F7FB374DEC2949176C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		140ED48CD82EF192829AD882 /* SettingsWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindow.swift; sourceTree = "<group>"; };
+		4749E7D02723707B708F2818 /* RulesSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesSettingsView.swift; sourceTree = "<group>"; };
 		4BD5C819A9F6D3323E28AE3B /* PlaceholderInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderInfo.swift; sourceTree = "<group>"; };
 		4D045CCD51114477FFDB4E67 /* CalendarsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarsSettingsView.swift; sourceTree = "<group>"; };
 		4E3474AB82473B9E390E45F5 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
@@ -52,6 +55,7 @@
 		EE6B7B90CF604D4CF921029E /* CalendarEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarEvent.swift; sourceTree = "<group>"; };
 		F4F55B6EB792E9E483D131A3 /* CalendarInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarInfo.swift; sourceTree = "<group>"; };
 		FAD315395A35EF3BAB4B7F4A /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		FCDCB2A3DD0F6DAA7C653434 /* ExclusionRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExclusionRule.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -61,6 +65,7 @@
 				69FB82590D513499A7DC943D /* AboutView.swift */,
 				4D045CCD51114477FFDB4E67 /* CalendarsSettingsView.swift */,
 				D28DF3A33797F89A20EF2931 /* GeneralSettingsView.swift */,
+				4749E7D02723707B708F2818 /* RulesSettingsView.swift */,
 				140ED48CD82EF192829AD882 /* SettingsWindow.swift */,
 			);
 			path = Settings;
@@ -71,6 +76,7 @@
 			children = (
 				EE6B7B90CF604D4CF921029E /* CalendarEvent.swift */,
 				F4F55B6EB792E9E483D131A3 /* CalendarInfo.swift */,
+				FCDCB2A3DD0F6DAA7C653434 /* ExclusionRule.swift */,
 				4BD5C819A9F6D3323E28AE3B /* PlaceholderInfo.swift */,
 				030CEB782B941CA8E3E88AFF /* SyncAction.swift */,
 			);
@@ -239,9 +245,11 @@
 				E48982787073277FE7111D7F /* Constants.swift in Sources */,
 				553AF0D0562D00F5DA578805 /* EventKitService.swift in Sources */,
 				93204E8901CC9B6BD872DC3E /* EventTracker.swift in Sources */,
+				954A8D48C65B33334554B4C7 /* ExclusionRule.swift in Sources */,
 				6446F3F76656421FE9811552 /* GeneralSettingsView.swift in Sources */,
 				B5EE40F3D928E13BD2B3D948 /* MenuBarView.swift in Sources */,
 				DA94AA1B2E45472CD600FB56 /* PlaceholderInfo.swift in Sources */,
+				3EB26135F3C4C2EE8ED25445 /* RulesSettingsView.swift in Sources */,
 				F994F3527CAFC99B191B4ACA /* SettingsStore.swift in Sources */,
 				865DC03DD4AB2DBADA867547 /* SettingsWindow.swift in Sources */,
 				7F1801D228BFC2CC7043914C /* SyncAction.swift in Sources */,

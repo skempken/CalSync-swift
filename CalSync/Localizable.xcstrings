@@ -42,6 +42,16 @@
         }
       }
     },
+    "Add Rule": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regel hinzufügen"
+          }
+        }
+      }
+    },
     "Allow Access": {
       "localizations": {
         "de": {
@@ -58,6 +68,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mindestens 2 Kalender müssen konfiguriert sein."
+          }
+        }
+      }
+    },
+    "Attendees": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empfänger"
           }
         }
       }
@@ -182,6 +202,16 @@
         }
       }
     },
+    "Events matching any rule are not synced. Existing placeholders for them are removed on the next sync. Matching ignores case.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termine, auf die eine Regel zutrifft, werden nicht synchronisiert. Bestehende Platzhalter dafür werden beim nächsten Sync entfernt. Groß- und Kleinschreibung spielt keine Rolle."
+          }
+        }
+      }
+    },
     "Every 15 minutes": {
       "localizations": {
         "de": {
@@ -232,6 +262,16 @@
         }
       }
     },
+    "Exclusion Rules": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausschlussregeln"
+          }
+        }
+      }
+    },
     "Failed to delete orphaned placeholder: %@": {
       "localizations": {
         "de": {
@@ -248,6 +288,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Termine konnten nicht geladen werden: %@"
+          }
+        }
+      }
+    },
+    "Field": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feld"
           }
         }
       }
@@ -352,6 +402,16 @@
         }
       }
     },
+    "Organizer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Absender"
+          }
+        }
+      }
+    },
     "Placeholder": {
       "localizations": {
         "de": {
@@ -388,6 +448,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bereit"
+          }
+        }
+      }
+    },
+    "Remove rule": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regel entfernen"
+          }
+        }
+      }
+    },
+    "Rules": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regeln"
           }
         }
       }
@@ -442,6 +522,16 @@
         }
       }
     },
+    "Subject": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betreff"
+          }
+        }
+      }
+    },
     "Sync": {
       "localizations": {
         "de": {
@@ -492,6 +582,16 @@
         }
       }
     },
+    "Text": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        }
+      }
+    },
     "Title": {
       "localizations": {
         "de": {
@@ -518,6 +618,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unbekannter Fehler"
+          }
+        }
+      }
+    },
+    "contains": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "enthält"
           }
         }
       }

@@ -16,6 +16,11 @@ struct SettingsWindow: View {
                     Label("Calendars", systemImage: "calendar")
                 }
 
+            RulesSettingsView()
+                .tabItem {
+                    Label("Rules", systemImage: "line.3.horizontal.decrease.circle")
+                }
+
             AboutView()
                 .tabItem {
                     Label("About", systemImage: "info.circle")

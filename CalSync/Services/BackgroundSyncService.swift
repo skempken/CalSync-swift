@@ -85,6 +85,7 @@ final class BackgroundSyncService: ObservableObject {
 
         // Update placeholder title from settings
         syncEngine.placeholderTitle = settingsStore.placeholderTitle
+        syncEngine.exclusionRules = settingsStore.exclusionRules
 
         // Calculate date range
         let startDate = Calendar.current.startOfDay(for: Date())

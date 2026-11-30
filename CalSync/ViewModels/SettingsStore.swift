@@ -11,6 +11,7 @@ final class SettingsStore: ObservableObject {
         static let syncIntervalMinutes = "syncIntervalMinutes"
         static let syncDaysAhead = "syncDaysAhead"
         static let launchAtLogin = "launchAtLogin"
+        static let exclusionRules = "exclusionRules"
     }
 
     /// Selected calendar IDs for sync.
@@ -48,6 +49,15 @@ final class SettingsStore: ObservableObject {
         }
     }
 
+    /// Rules excluding source events from sync.
+    @Published var exclusionRules: [ExclusionRule] {
+        didSet {
+            if let data = try? JSONEncoder().encode(exclusionRules) {
+                defaults.set(data, forKey: Keys.exclusionRules)
+            }
+        }
+    }
+
     /// Check if app is properly configured (at least 2 calendars).
     var isConfigured: Bool {
         selectedCalendarIDs.count >= 2
@@ -59,6 +69,8 @@ final class SettingsStore: ObservableObject {
         self.syncIntervalMinutes = defaults.object(forKey: Keys.syncIntervalMinutes) as? Int ?? 15
         self.syncDaysAhead = defaults.object(forKey: Keys.syncDaysAhead) as? Int ?? 30
         self.launchAtLogin = defaults.bool(forKey: Keys.launchAtLogin)
+        self.exclusionRules = defaults.data(forKey: Keys.exclusionRules)
+            .flatMap { try? JSONDecoder().decode([ExclusionRule].self, from: $0) } ?? []
     }
 
     /// Toggle a calendar selection.

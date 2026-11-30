@@ -15,6 +15,10 @@ struct CalendarEvent: Identifiable, Equatable {
     let availability: Int?
     /// EventKit self participant status: 1=Pending, 2=Accepted, 3=Declined, 4=Tentative
     let selfParticipantStatus: Int?
+    /// Organizer as "Name <address>" (for exclusion rules)
+    let organizer: String?
+    /// Attendees as "Name <address>" (for exclusion rules)
+    let attendees: [String]
 
     /// Calculate event duration in minutes.
     var durationMinutes: Int {
@@ -43,6 +47,18 @@ struct CalendarEvent: Identifiable, Equatable {
         } else {
             self.selfParticipantStatus = nil
         }
+
+        self.organizer = ekEvent.organizer.map(Self.describe)
+        self.attendees = (ekEvent.attendees ?? []).map(Self.describe)
+    }
+
+    /// Combine participant name and mail address into one searchable string.
+    private static func describe(_ participant: EKParticipant) -> String {
+        let address = participant.url.absoluteString.replacingOccurrences(of: "mailto:", with: "")
+        if let name = participant.name, !name.isEmpty {
+            return "\(name) <\(address)>"
+        }
+        return address
     }
 
     /// Manual initializer for testing or manual creation.
@@ -56,7 +72,9 @@ struct CalendarEvent: Identifiable, Equatable {
         notes: String? = nil,
         location: String? = nil,
         availability: Int? = nil,
-        selfParticipantStatus: Int? = nil
+        selfParticipantStatus: Int? = nil,
+        organizer: String? = nil,
+        attendees: [String] = []
     ) {
         self.id = id
         self.calendarID = calendarID
@@ -68,5 +86,7 @@ struct CalendarEvent: Identifiable, Equatable {
         self.location = location
         self.availability = availability
         self.selfParticipantStatus = selfParticipantStatus
+        self.organizer = organizer
+        self.attendees = attendees
     }
 }

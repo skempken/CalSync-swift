@@ -20,6 +20,9 @@ enum EventAvailability: Int {
 final class ChangeDiffer {
     private let tracker: EventTracker
 
+    /// User-defined rules; matching source events are not synced.
+    var exclusionRules: [ExclusionRule] = []
+
     init(tracker: EventTracker = EventTracker()) {
         self.tracker = tracker
     }
@@ -31,6 +34,7 @@ final class ChangeDiffer {
     /// - Pending events (not yet responded)
     /// - Declined events
     /// - Free events (no time blocking)
+    /// - Events matching a user-defined exclusion rule
     private func shouldSyncEvent(_ event: CalendarEvent) -> Bool {
         // Skip placeholders
         if tracker.isPlaceholder(event) {
@@ -50,6 +54,11 @@ final class ChangeDiffer {
             if status == ParticipantStatus.declined.rawValue {
                 return false
             }
+        }
+
+        // Skip events matching an exclusion rule
+        if exclusionRules.contains(where: { $0.matches(event) }) {
+            return false
         }
 
         return true

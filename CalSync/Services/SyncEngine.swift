@@ -13,6 +13,12 @@ final class SyncEngine: ObservableObject {
     /// Configurable placeholder title
     var placeholderTitle: String = Constants.defaultPlaceholderTitle
 
+    /// Rules excluding source events from sync
+    var exclusionRules: [ExclusionRule] {
+        get { differ.exclusionRules }
+        set { differ.exclusionRules = newValue }
+    }
+
     init(eventKitService: EventKitService) {
         self.eventKitService = eventKitService
         self.differ = ChangeDiffer(tracker: tracker)
